@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Door and Motion Activated Light — Senura Dissanayake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #12141a;
+    --bg-raised: #181b23;
+    --line: #2a2e38;
+    --text: #e8e6e0;
+    --text-dim: #9099a8;
+    --accent: #c8102e;
+    --accent-dim: #7a1123;
+    --teal: #3aafa9;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+  }
+
+  a{ color: var(--teal); text-decoration: none; }
+  a:hover{ color: var(--text); }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  .statusbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--line);
+    letter-spacing: 0.02em;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .statusbar .dot{
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-right: 8px;
+    box-shadow: 0 0 6px var(--teal);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%, 100%{ opacity: 1; }
+    50%{ opacity: 0.35; }
+  }
+
+  .crumbs{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .crumbs a{ color: var(--text-dim); }
+  .crumbs a:hover{ color: var(--teal); }
+
+  article.post{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+  }
+  article.post .meta{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  article.post .tag{
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 20px;
+    padding: 2px 10px;
+    letter-spacing: 0.03em;
+  }
+  article.post h1{
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    margin: 0 0 8px;
+  }
+  article.post p{
+    margin: 0 0 16px;
+  }
+  article.post h2{
+    font-family: var(--display);
+    font-size: 1.2rem;
+    margin: 32px 0 12px;
+  }
+  article.post ul{
+    padding-left: 20px;
+    color: var(--text-dim);
+  }
+  article.post li{ margin-bottom: 6px; }
+  article.post code{
+    font-family: var(--mono);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.9em;
+    color: var(--teal);
+  }
+
+  .post-links{
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .post-links a{
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  footer{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--line);
+  }
+
+  .gallery{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 20px 0 28px;
+  }
+  .gallery figure{
+    margin: 0;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .gallery figure:hover{
+    border-color: var(--teal);
+  }
+  .gallery img{
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery figcaption{
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    padding: 8px 10px;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+
+  <div class="statusbar">
+    <span><span class="dot"></span>status: building</span>
+    <span id="uptime">uptime: 0s</span>
+  </div>
+
+  <div class="crumbs">
+    <a href="../index.html">home</a> / <a href="../blog.html">blog</a> / Door and Motion Activated Light
+  </div>
+
+  <article class="post">
+    <div class="meta">
+      <span class="tag">ESP32 · Raspberry Pi · 433 MHz · Python · C++</span>
+      <span>updated 2026</span>
+    </div>
+    <h1>Door and Motion Activated Light</h1>
+    <p>
+      A bedroom light that turns itself on when I open the door after dark, and turns itself back off
+      if nobody is actually in the room. It uses a door sensor, two motion sensors, an ESP32 and the
+      Raspberry Pi I already had running. The bulb is controlled over my own network, with no cloud
+      service in between.
+    </p>
+
+    <h2>How it fits together</h2>
+    <ul>
+      <li><strong>Sensors:</strong> a Kerui door sensor and two motion sensors, which send out short 433 MHz radio codes.</li>
+      <li><strong>ESP32:</strong> a Waveshare ESP32-C6 with a small built-in screen. It picks up the codes, works out which sensor sent them and passes the event to the Pi over Wi-Fi.</li>
+      <li><strong>Raspberry Pi:</strong> a Python service that logs each event in SQLite and decides what the light should do.</li>
+      <li><strong>Bulb:</strong> a WiZ smart bulb, which the Pi controls by sending small JSON messages over UDP.</li>
+    </ul>
+
+    <h2>Deciding what the light should do</h2>
+    <p>
+      When the door opens, the Pi checks whether it's dark using that day's sunrise and sunset times.
+      If it is dark and the light is off, the light comes on at whatever brightness it was last set to.
+    </p>
+    <p>
+      Turning it off is the trickier half, because a door sensor can't tell if I'm coming or going.
+      So after the door opens, the Pi watches for motion for five minutes. It ignores the first 30
+      seconds, since that's probably just me walking out. If nothing moves after that, the room is
+      treated as empty and the light goes off.
+    </p>
+
+    <h2>The bug: disappearing door events</h2>
+    <p>
+      The radio library I used, <code>rc-switch</code>, only remembers the last code it decoded. Opening
+      the door also tends to set off a motion sensor. If the ESP32 was busy drawing the screen or talking to the Pi
+      at that moment, the motion code could overwrite the door code before anything had read it.
+    </p>
+    <p>
+      The fix was a small high-priority FreeRTOS task that does nothing but check for new codes every
+      millisecond and put them in a queue. The main loop can then be as slow as it likes and work through
+      the queue when it's ready.
+    </p>
+
+    <h2>Dealing with bad connections</h2>
+    <ul>
+      <li>If the Wi-Fi drops, the ESP32 holds on to the last few events and sends them once it's back, along with how old they are.</li>
+      <li>The Pi still logs late events, but won't switch the light for a door that opened more than a minute ago.</li>
+      <li>UDP doesn't guarantee delivery, so the Pi waits for the bulb to reply and tries again if it doesn't.</li>
+      <li>The bulb's IP address can change, so the Pi finds it by its MAC address instead.</li>
+    </ul>
+
+    <h2>Working with my health dashboard</h2>
+    <p>
+      The same Pi also runs my personal health dashboard, and the two share information. The dashboard
+      already fetches the weather, so the light gets its sunrise and sunset times from there. If the
+      dashboard isn't available, it falls back to fixed hours. In return, the dashboard can show door
+      alerts from the sensors.
+    </p>
+
+    <h2>The little screen</h2>
+    <p>
+      The ESP32 board came with a 1.47" display, so it also works as a small status panel with
+      the time, the date, when the door last opened and whether the light is on. It dims itself overnight.
+    </p>
+
+    <div class="post-links">
+      <a href="../blog.html">← Back to all posts</a>
+    </div>
+  </article>
+
+  <footer>
+    built with html &amp; css — last updated 2026
+  </footer>
+
+  <script>
+    const start = Date.now();
+    const el = document.getElementById('uptime');
+    setInterval(() => {
+      const s = Math.floor((Date.now() - start) / 1000);
+      el.textContent = 'uptime: ' + s + 's';
+    }, 1000);
+  </script>
+
+</body>
+</html>
